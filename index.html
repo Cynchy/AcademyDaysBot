@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navi v2 - Assistant Academy Days Club Med 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-newsreader {
+            font-family: 'Newsreader', serif;
+        }
+        
+        :root {
+            --club-med-primary: #1e2848;
+            --club-med-beige: #d7cdc1;
+            --club-med-yellow: #fdbe00;
+            --club-med-brown: #9d432c;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-bubble {
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+        
+        .club-med-gradient {
+            background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 50%, var(--club-med-yellow) 100%);
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            space-x: 1;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #9CA3AF;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        .schedule-card {
+            background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 100%);
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, var(--club-med-brown) 0%, var(--club-med-yellow) 100%);
+        }
+        
+        .faq-card {
+            background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-beige) 100%);
+            color: var(--club-med-primary);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-stone-50 via-amber-50 to-stone-100 min-h-screen">
+    <!-- Header -->
+    <header class="text-white py-4 md:py-6 shadow-2xl" style="background-color: var(--club-med-primary);">
+        <div class="container mx-auto px-3 md:px-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 md:w-8 md:h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="8" r="3" fill="var(--club-med-primary)"/>
+                            <rect x="9" y="12" width="6" height="8" rx="2" fill="var(--club-med-primary)"/>
+                            <circle cx="10" cy="6.5" r="0.5" fill="white"/>
+                            <circle cx="14" cy="6.5" r="0.5" fill="white"/>
+                            <rect x="11" y="8.5" width="2" height="1" rx="0.5" fill="white"/>
+                            <circle cx="7" cy="14" r="1" fill="var(--club-med-yellow)"/>
+                            <circle cx="17" cy="14" r="1" fill="var(--club-med-yellow)"/>
+                            <rect x="6.5" y="13" width="1" height="2" fill="var(--club-med-brown)"/>
+                            <rect x="16.5" y="13" width="1" height="2" fill="var(--club-med-brown)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-3xl font-bold font-newsreader">NAVI</h1>
+                        <p class="text-xs md:text-sm opacity-90">Assistant Academy Days Club Med 2025</p>
+                        <p class="text-xs opacity-75 hidden sm:block">18-22 Novembre • Marrakech</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-2 md:p-3">
+                        <p class="text-xs md:text-sm font-medium">📍 Club Med Marrakech</p>
+                        <p class="text-xs opacity-90 hidden sm:block">Votre guide virtuel intelligent</p>
+                        <div class="flex items-center justify-end space-x-1 mt-1">
+                            <div class="w-2 h-2 rounded-full pulse-animation" style="background-color: var(--club-med-yellow);"></div>
+                            <span class="text-xs">En ligne</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Language Toggle -->
+    <div class="container mx-auto px-3 md:px-4 py-3 md:py-4">
+        <div class="flex justify-end">
+            <div class="bg-white rounded-full shadow-lg p-1 flex" style="border: 2px solid var(--club-med-beige);">
+                <button onclick="updateLanguage('fr')" id="langFr" class="px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200 text-white shadow-md" style="background: var(--club-med-primary);">
+                    🇫🇷 <span class="hidden sm:inline">Français</span><span class="sm:hidden">FR</span>
+                </button>
+                <button onclick="updateLanguage('en')" id="langEn" class="px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200" style="color: var(--club-med-primary);">
+                    🇬🇧 <span class="hidden sm:inline">English</span><span class="sm:hidden">EN</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-3 md:px-4 pb-8">
+        <div class="max-w-5xl mx-auto">
+            <!-- Welcome Video Accordion -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden mb-6" style="border: 1px solid var(--club-med-beige);">
+                <button onclick="toggleWelcomeVideo()" id="welcomeVideoToggle" class="w-full bg-gradient-to-r from-blue-50 to-indigo-50 p-4 md:p-6 text-left transition-all duration-200 hover:bg-blue-100">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3 md:space-x-4">
+                            <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center shadow-lg pulse-animation">
+                                <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg md:text-xl font-bold font-newsreader" style="color: var(--club-med-primary);" data-fr="🎬 Vidéo d'accueil Academy Days" data-en="🎬 Academy Days Welcome Video">🎬 Vidéo d'accueil Academy Days</h2>
+                                <p class="text-sm md:text-base opacity-90" style="color: var(--club-med-brown);" data-fr="Message de bienvenue officiel • 2 min" data-en="Official welcome message • 2 min">Message de bienvenue officiel • 2 min</p>
+                            </div>
+                        </div>
+                        <div id="welcomeVideoArrow" class="transform transition-transform duration-200" style="color: var(--club-med-primary);">
+                            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+                <div id="welcomeVideoContent" class="hidden bg-gradient-to-r from-gray-50 to-white p-4 md:p-6">
+                    <div class="bg-black rounded-2xl overflow-hidden shadow-2xl">
+                        <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kISmhSu5COU?si=kXw-EmQNoqSlhxmn&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-4 p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.05) 0%, rgba(157, 67, 44, 0.05) 100%); border: 1px solid var(--club-med-beige);">
+                        <p class="text-sm md:text-base" style="color: var(--club-med-primary);" data-fr="🎯 <strong>Découvrez</strong> le programme complet des Academy Days 2025 et préparez-vous à vivre une expérience exceptionnelle à Marrakech !" data-en="🎯 <strong>Discover</strong> the complete Academy Days 2025 program and get ready for an exceptional experience in Marrakech!">🎯 <strong>Découvrez</strong> le programme complet des Academy Days 2025 et préparez-vous à vivre une expérience exceptionnelle à Marrakech !</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Population Selector -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden mb-6" style="border: 1px solid var(--club-med-beige);">
+                <div class="bg-gradient-to-r from-gray-50 to-white p-4 md:p-6">
+                    <h2 class="text-lg md:text-xl font-bold font-newsreader mb-3 md:mb-4" style="color: var(--club-med-primary);" data-fr="👥 Mon groupe & planning" data-en="👥 My group & schedule">👥 Mon groupe & planning</h2>
+                    <p class="text-xs md:text-sm mb-3 md:mb-4" style="color: var(--club-med-brown);" data-fr="Sélectionnez votre population pour voir votre planning personnalisé :" data-en="Select your population to see your personalized schedule:">Sélectionnez votre population pour voir votre planning personnalisé :</p>
+                    
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 md:gap-3 mb-4">
+                        <button onclick="selectPopulation('CDG')" class="population-btn text-white hover:shadow-lg rounded-xl p-3 md:p-4 text-center transition-all duration-300 transform hover:scale-105" data-population="CDG" style="background-color: var(--club-med-primary);">
+                            <div class="font-bold text-lg md:text-2xl font-newsreader">CDG</div>
+                        </button>
+                        
+                        <button onclick="selectPopulation('LC')" class="population-btn text-white hover:shadow-lg rounded-xl p-3 md:p-4 text-center transition-all duration-300 transform hover:scale-105" data-population="LC" style="background-color: var(--club-med-brown);">
+                            <div class="font-bold text-lg md:text-2xl font-newsreader">LC</div>
+                        </button>
+                        
+                        <button onclick="selectPopulation('CDV')" class="population-btn hover:shadow-lg rounded-xl p-3 md:p-4 text-center transition-all duration-300 transform hover:scale-105" data-population="CDV" style="background-color: var(--club-med-yellow); color: var(--club-med-primary);">
+                            <div class="font-bold text-lg md:text-2xl font-newsreader">CDV</div>
+                        </button>
+                        
+                        <button onclick="selectPopulation('LKT')" class="population-btn hover:shadow-lg rounded-xl p-3 md:p-4 text-center transition-all duration-300 transform hover:scale-105" data-population="LKT" style="background-color: var(--club-med-beige); color: var(--club-med-primary);">
+                            <div class="font-bold text-lg md:text-2xl font-newsreader">LKT</div>
+                        </button>
+                        
+                        <button onclick="selectPopulation('MKT')" class="population-btn text-white hover:shadow-lg rounded-xl p-3 md:p-4 text-center transition-all duration-300 transform hover:scale-105" data-population="MKT" style="background-color: var(--club-med-primary);">
+                            <div class="font-bold text-lg md:text-2xl font-newsreader">MKT</div>
+                        </button>
+                    </div>
+                    
+                    <div id="selectedPopulation" class="hidden bg-white rounded-xl p-4 shadow-inner" style="border: 2px solid var(--club-med-beige);">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div id="popIcon" class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background-color: var(--club-med-primary);">
+                                    CDG
+                                </div>
+                                <div>
+                                    <p id="popName" class="font-bold font-newsreader" style="color: var(--club-med-primary);">CDG</p>
+                                    <p id="popDetails" class="text-sm" style="color: var(--club-med-brown);" data-fr="Accès à vos documents" data-en="Access to your documents">Accès à vos documents</p>
+                                </div>
+                            </div>
+                            <button onclick="clearPopulationSelection()" id="clearSelection" class="text-sm px-3 py-1 rounded-full" style="background-color: var(--club-med-beige); color: var(--club-med-primary);" data-fr="Changer" data-en="Change">Changer</button>
+                        </div>
+                        <div class="space-y-2">
+                            <a id="programLink" href="#" target="_blank" class="w-full text-white py-3 rounded-xl font-medium transition-all duration-200 transform hover:scale-105 flex items-center justify-center space-x-2" style="background-color: var(--club-med-primary); text-decoration: none;">
+                                <span>📅</span>
+                                <span data-fr="Programme du séminaire" data-en="Seminar program">Programme du séminaire</span>
+                            </a>
+                            <a id="groupsLink" href="#" target="_blank" class="w-full py-3 rounded-xl font-medium transition-all duration-200 transform hover:scale-105 flex items-center justify-center space-x-2" style="background-color: var(--club-med-beige); color: var(--club-med-primary); text-decoration: none;">
+                                <span>👥</span>
+                                <span data-fr="Mes groupes d'ateliers" data-en="My workshop groups">Mes groupes d'ateliers</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access Accordion -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden mb-6" style="border: 1px solid var(--club-med-beige);">
+                <button onclick="toggleQuickAccess()" id="quickAccessToggle" class="w-full bg-gradient-to-r from-gray-50 to-white p-4 md:p-6 text-left transition-all duration-200 hover:bg-gray-100">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg md:text-xl font-bold font-newsreader" style="color: var(--club-med-primary);" data-fr="🚀 Accès rapide" data-en="🚀 Quick Access">🚀 Accès rapide</h2>
+                        <div id="quickAccessArrow" class="transform transition-transform duration-200" style="color: var(--club-med-primary);">
+                            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+                <div id="quickAccessContent" class="hidden bg-gradient-to-r from-gray-50 to-white px-4 md:px-6 pb-4 md:pb-6">
+                    <div class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+                        <button onclick="handleQuickAction('planning')" class="quick-action text-white hover:shadow-xl rounded-xl p-4 md:p-5 text-left transition-all duration-300 transform hover:scale-105 hover:-translate-y-1" data-action="planning" style="background-color: var(--club-med-primary);">
+                            <div class="flex items-center space-x-2 md:space-x-3">
+                                <span class="text-2xl md:text-3xl">📅</span>
+                                <div>
+                                    <p class="font-bold text-base md:text-lg font-newsreader" data-fr="Programme complet" data-en="Full schedule">Programme complet</p>
+                                    <p class="text-xs md:text-sm opacity-90" data-fr="18-22 Nov • Tous les détails" data-en="18-22 Nov • All details">18-22 Nov • Tous les détails</p>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="handleQuickAction('info')" class="quick-action text-white hover:shadow-xl rounded-xl p-4 md:p-5 text-left transition-all duration-300 transform hover:scale-105 hover:-translate-y-1" data-action="info" style="background-color: var(--club-med-brown);">
+                            <div class="flex items-center space-x-2 md:space-x-3">
+                                <span class="text-2xl md:text-3xl">ℹ️</span>
+                                <div>
+                                    <p class="font-bold text-base md:text-lg font-newsreader" data-fr="Infos pratiques" data-en="Practical info">Infos pratiques</p>
+                                    <p class="text-xs md:text-sm opacity-90" data-fr="Wi-Fi, repas, check-out" data-en="Wi-Fi, meals, check-out">Wi-Fi, repas, check-out</p>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button onclick="handleQuickAction('events')" class="quick-action hover:shadow-xl rounded-xl p-4 md:p-5 text-left transition-all duration-300 transform hover:scale-105 hover:-translate-y-1" data-action="events" style="background-color: var(--club-med-yellow); color: var(--club-med-primary);">
+                            <div class="flex items-center space-x-2 md:space-x-3">
+                                <span class="text-2xl md:text-3xl">🎉</span>
+                                <div>
+                                    <p class="font-bold text-base md:text-lg font-newsreader" data-fr="Soirées & Events" data-en="Evenings & Events">Soirées & Events</p>
+                                    <p class="text-xs md:text-sm opacity-90" data-fr="Dress codes, animations" data-en="Dress codes, entertainment">Dress codes, animations</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Forever Young - Section spéciale -->
+                    <div class="mt-4 md:mt-6">
+                        <button onclick="handleQuickAction('forever-young')" class="quick-action w-full text-white hover:shadow-2xl rounded-2xl p-5 md:p-6 text-left transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 relative overflow-hidden" data-action="forever-young" style="background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 50%, var(--club-med-yellow) 100%); box-shadow: 0 10px 30px rgba(30, 40, 72, 0.3);">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 hover:opacity-20 transition-opacity duration-500 transform -skew-x-12"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <div class="w-12 h-12 md:w-16 md:h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center pulse-animation">
+                                            <span class="text-2xl md:text-3xl">⭐</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-lg md:text-xl font-newsreader" data-fr="Forever Young" data-en="Forever Young">Forever Young</p>
+                                            <p class="text-sm md:text-base opacity-90" data-fr="Actualités du projet d'entreprise" data-en="Corporate project updates">Actualités du projet d'entreprise</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="bg-white bg-opacity-20 rounded-full px-3 py-1 mb-2">
+                                            <span class="text-xs md:text-sm font-bold" data-fr="ACTUS" data-en="NEWS">ACTUS</span>
+                                        </div>
+                                        <svg class="w-6 h-6 md:w-8 md:h-8 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 md:gap-3 text-xs md:text-sm">
+                                    <div class="bg-white bg-opacity-15 rounded-lg p-2 text-center">
+                                        <div class="font-bold" data-fr="Bien-être" data-en="Wellness">Bien-être</div>
+                                        <div class="opacity-80" data-fr="Nouvelles offres" data-en="New offerings">Nouvelles offres</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-15 rounded-lg p-2 text-center">
+                                        <div class="font-bold" data-fr="Innovation" data-en="Innovation">Innovation</div>
+                                        <div class="opacity-80" data-fr="Services premium" data-en="Premium services">Services premium</div>
+                                    </div>
+                                    <div class="bg-white bg-opacity-15 rounded-lg p-2 text-center">
+                                        <div class="font-bold" data-fr="Résultats" data-en="Results">Résultats</div>
+                                        <div class="opacity-80" data-fr="Impact clients" data-en="Client impact">Impact clients</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden" style="border: 1px solid var(--club-med-beige);">
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="h-[350px] md:h-[400px] overflow-y-auto p-4 md:p-6 space-y-3 md:space-y-4 bg-gradient-to-b from-white to-gray-50">
+                    <!-- Welcome Message -->
+                    <div class="flex items-start space-x-2 md:space-x-3 fade-in">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg" style="background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 100%);">
+                            <span class="text-white font-bold text-base md:text-lg">N</span>
+                        </div>
+                        <div class="bg-gradient-to-r from-gray-100 to-gray-50 rounded-2xl rounded-tl-sm p-3 md:p-5 chat-bubble shadow-md" style="border: 1px solid var(--club-med-beige);">
+                            <div id="welcomeMessage">
+                                <p class="font-bold font-newsreader text-lg md:text-xl mb-2 md:mb-3" style="color: var(--club-med-primary);">👋 Bonjour et bienvenue aux Academy Days Club Med 2025 à Marrakech !</p>
+                                <p class="mb-3 md:mb-4 text-sm md:text-base" style="color: var(--club-med-primary);">Je suis Navi v2.0, votre assistant virtuel intelligent. Je connais tout le programme du 18 au 22 novembre et je peux vous aider avec toutes vos questions !</p>
+                                <p class="font-medium text-base md:text-lg" style="color: var(--club-med-brown);">💬 Utilisez les boutons ci-dessus pour un accès rapide ou posez-moi directement vos questions !</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Section -->
+                <div class="border-t bg-gradient-to-r from-gray-50 to-white p-4 md:p-6" style="border-color: var(--club-med-beige);">
+                    <!-- Quick Questions -->
+                    <div class="mb-3 md:mb-4">
+                        <p class="text-xs md:text-sm font-medium mb-2 md:mb-3" style="color: var(--club-med-primary);" data-fr="Questions rapides :" data-en="Quick questions:">Questions rapides :</p>
+                        <div class="flex flex-wrap gap-1 md:gap-2">
+                            <button onclick="handleQuickQuestion('aujourd\'hui')" class="quick-question px-2 md:px-3 py-1 md:py-2 rounded-full text-xs md:text-sm transition-all duration-200 text-white" style="background: var(--club-med-primary);" data-question="aujourd'hui">
+                                <span data-fr="Programme aujourd'hui" data-en="Today's schedule">Programme aujourd'hui</span>
+                            </button>
+                            <button onclick="handleQuickQuestion('repas')" class="quick-question px-2 md:px-3 py-1 md:py-2 rounded-full text-xs md:text-sm transition-all duration-200 text-white" style="background: var(--club-med-brown);" data-question="repas">
+                                <span data-fr="Horaires repas" data-en="Meal times">Horaires repas</span>
+                            </button>
+                            <button onclick="handleQuickQuestion('soirée')" class="quick-question px-2 md:px-3 py-1 md:py-2 rounded-full text-xs md:text-sm transition-all duration-200" style="background: var(--club-med-yellow); color: var(--club-med-primary);" data-question="soirée">
+                                <span data-fr="Soirée ce soir" data-en="Tonight's event">Soirée ce soir</span>
+                            </button>
+                            <button onclick="handleQuickQuestion('salles')" class="quick-question px-2 md:px-3 py-1 md:py-2 rounded-full text-xs md:text-sm transition-all duration-200" style="background: var(--club-med-beige); color: var(--club-med-primary);" data-question="salles">
+                                <span data-fr="Où sont les salles ?" data-en="Where are the rooms?">Où sont les salles ?</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="flex space-x-2 md:space-x-3">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Posez votre question sur les Academy Days..."
+                            class="flex-1 border-2 rounded-xl px-3 md:px-4 py-2 md:py-3 focus:outline-none transition-all duration-200 shadow-sm text-sm md:text-base"
+                            style="border-color: var(--club-med-beige); focus:border-color: var(--club-med-primary);"
+                            onkeypress="if(event.key==='Enter') sendMessage()"
+                        >
+                        <button 
+                            onclick="sendMessage()"
+                            id="sendButton"
+                            class="text-white px-4 md:px-6 py-2 md:py-3 rounded-xl font-medium transition-all duration-200 transform hover:scale-105 flex items-center space-x-1 md:space-x-2 shadow-lg text-sm md:text-base"
+                            style="background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 100%);"
+                        >
+                            <span data-fr="Envoyer" data-en="Send" class="hidden sm:inline">Envoyer</span>
+                            <span>🚀</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Status Bar -->
+            <div class="mt-4 md:mt-6 text-center">
+                <div class="inline-flex items-center space-x-2 md:space-x-3 bg-white rounded-full px-4 md:px-6 py-2 md:py-3 shadow-lg border-2" style="border-color: var(--club-med-beige);">
+                    <div class="w-2 h-2 md:w-3 md:h-3 rounded-full pulse-animation" style="background-color: var(--club-med-yellow);"></div>
+                    <span class="text-xs md:text-sm font-medium" style="color: var(--club-med-primary);" data-fr="NAVI • Données Academy Days 2025 intégrées" data-en="NAVI • Academy Days 2025 data integrated">NAVI • Données Academy Days 2025 intégrées</span>
+                    <span class="text-xs px-2 py-1 rounded-full font-medium text-white" style="background-color: var(--club-med-brown);">LIVE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'fr';
+        let selectedPopulation = null;
+
+        // Academy Days 2025 Data
+        const academyData = {
+            populations: {
+                CDG: {
+                    name: "CDG",
+                    color: "var(--club-med-primary)",
+                    programLink: "#",
+                    groupsLink: "#"
+                },
+                LC: {
+                    name: "LC",
+                    color: "var(--club-med-brown)",
+                    programLink: "#",
+                    groupsLink: "#"
+                },
+                CDV: {
+                    name: "CDV",
+                    color: "var(--club-med-yellow)",
+                    programLink: "#",
+                    groupsLink: "#"
+                },
+                LKT: {
+                    name: "LKT",
+                    color: "var(--club-med-beige)",
+                    programLink: "#",
+                    groupsLink: "#"
+                },
+                MKT: {
+                    name: "MKT",
+                    color: "var(--club-med-primary)",
+                    programLink: "#",
+                    groupsLink: "#"
+                }
+            },
+            schedule: {
+                "day1": {
+                    date: "Lundi 18/11",
+                    dateEn: "Monday 18/11",
+                    events: [
+                        { time: "08:15", activity: "Accueil", activityEn: "Welcome", location: "Convention Center 'Le Foyer'" },
+                        { time: "09:00-10:05", activity: "Discours d'ouverture Henri", activityEn: "Henri's Opening Talk", location: "Magna 1" },
+                        { time: "10:05-10:30", activity: "Pause", activityEn: "Break", location: "M&E Center" },
+                        { time: "10:30-11:00", activity: "Ateliers CDG (x5)", activityEn: "CDG Workshops (x5)", location: "Granada, Sevilla, Almeria, Malaga, Cadiz" },
+                        { time: "11:20-11:45", activity: "Points financiers - Andrew Xu", activityEn: "Financial Highlights - Andrew Xu", location: "Magna 1" },
+                        { time: "13:00-14:00", activity: "Déjeuner", activityEn: "Lunch", location: "Restaurant" },
+                        { time: "16:50-17:30", activity: "Analyse SWOT", activityEn: "Essential SWOT Analysis", location: "Magna 1" },
+                        { time: "17:30-20:30", activity: "Soirée 1 - Plus grandes écoles de sport", activityEn: "Evening 1 - World's largest sports schools", location: "Sports Field" },
+                        { time: "20:30-22:00", activity: "Dîner", activityEn: "Dinner", location: "Restaurant" },
+                        { time: "22:00", activity: "Événement principal", activityEn: "Main Event", location: "Main Bar" },
+                        { time: "23:00", activity: "DJ", activityEn: "DJ", location: "Nightclub" }
+                    ]
+                },
+                "day2": {
+                    date: "Mardi 19/11",
+                    dateEn: "Tuesday 19/11",
+                    events: [
+                        { time: "07:30-09:00", activity: "Petit-déjeuner", activityEn: "Breakfast", location: "Restaurant" },
+                        { time: "09:30-10:15", activity: "Chat 'Fireside' avec CDG", activityEn: "Fireside Chat with CDG", location: "Bar rouge" },
+                        { time: "10:30-11:30", activity: "Atelier Framing", activityEn: "The Framing Workshop", location: "Mêmes salles" },
+                        { time: "11:30-12:00", activity: "Pause", activityEn: "Break", location: "M&E Center" },
+                        { time: "12:00-15:35", activity: "Ateliers 'Given' (x3)", activityEn: "The 'Given' Workshops (x3)", location: "Granada, Sevilla, Almeria, Malaga, Cadiz, Huelva" },
+                        { time: "12:45-14:00", activity: "Déjeuner", activityEn: "Lunch", location: "Restaurant" },
+                        { time: "15:35-16:00", activity: "Pause", activityEn: "Break", location: "M&E Center" },
+                        { time: "20:30-22:00", activity: "Dîner", activityEn: "Dinner", location: "Restaurant" },
+                        { time: "22:00", activity: "Événement principal + Célébration Champions", activityEn: "Main Event + Champions Celebration", location: "Nightclub" }
+                    ]
+                }
+            },
+            practicalInfo: {
+                wifi: "Accès complet pendant tout l'événement",
+                wifiEn: "Full access during the whole event",
+                qrCode: "Scanner chaque matin pour trouver vos groupes d'ateliers et salles",
+                qrCodeEn: "Scan every morning to find your workshop & training groups and their rooms",
+                checkout: "12:00 maximum le jour du départ",
+                checkoutEn: "12:00 PM max on departure day"
+            },
+            events: {
+                night1: { name: "Club Med, les plus grandes écoles de sport", nameEn: "Club Med, the world's largest sports schools", location: "Sports Field", dress: "Élégant" },
+                night2: { name: "Club Med, Visionnaires de demain", nameEn: "Club Med, Visionaries of Tomorrow", location: "Bar + Nightclub", dress: "Créatif, visionnaire, soyez VOUS !" },
+                night3: { name: "Costume Party", nameEn: "Costume Party", location: "À confirmer", dress: "Déguisement" }
+            },
+            rooms: {
+                "Magna 1": "Salle principale pour plénières",
+                "Granada": "Salle d'atelier",
+                "Sevilla": "Salle d'atelier", 
+                "Almeria": "Salle d'atelier",
+                "Malaga": "Salle d'atelier",
+                "Cadiz": "Salle d'atelier",
+                "Huelva": "Salle d'atelier",
+                "Bar rouge": "Bar pour événements spéciaux",
+                "M&E Center": "Centre pour pauses",
+                "Restaurant": "Restaurant principal",
+                "Sports Field": "Terrain de sport",
+                "Main Bar": "Bar principal",
+                "Nightclub": "Boîte de nuit"
+            }
+        };
+
+        const translations = {
+            fr: {
+                welcomeTitle: "👋 Bonjour et bienvenue aux Academy Days Club Med 2025 à Marrakech !",
+                welcomeIntro: "Je suis Navi v2.0, votre assistant virtuel intelligent. Je connais tout le programme du 18 au 22 novembre et je peux vous aider avec toutes vos questions !",
+                welcomeEnd: "💬 Utilisez les boutons ci-dessus pour un accès rapide ou posez-moi directement vos questions !",
+                placeholder: "Posez votre question sur les Academy Days...",
+                typing: "Navi tape..."
+            },
+            en: {
+                welcomeTitle: "👋 Hello and welcome to the Club Med Academy Days 2025 in Marrakech!",
+                welcomeIntro: "I'm Navi v2.0, your intelligent virtual assistant. I know the complete program from November 18-22 and I can help you with all your questions!",
+                welcomeEnd: "💬 Use the buttons above for quick access or ask me your questions directly!",
+                placeholder: "Ask your question about Academy Days...",
+                typing: "Navi is typing..."
+            }
+        };
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            
+            // Update language buttons
+            const frBtn = document.getElementById('langFr');
+            const enBtn = document.getElementById('langEn');
+            
+            if (lang === 'fr') {
+                frBtn.className = 'px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200 text-white shadow-md';
+                frBtn.style.background = 'var(--club-med-primary)';
+                enBtn.className = 'px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200';
+                enBtn.style.background = 'transparent';
+                enBtn.style.color = 'var(--club-med-primary)';
+            } else {
+                enBtn.className = 'px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200 text-white shadow-md';
+                enBtn.style.background = 'var(--club-med-primary)';
+                frBtn.className = 'px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-200';
+                frBtn.style.background = 'transparent';
+                frBtn.style.color = 'var(--club-med-primary)';
+            }
+
+            // Update welcome message
+            updateWelcomeMessage();
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-fr][data-en]').forEach(element => {
+                element.textContent = element.getAttribute(`data-${lang}`);
+            });
+            
+            // Update placeholder
+            document.getElementById('messageInput').placeholder = translations[lang].placeholder;
+        }
+
+        function updateWelcomeMessage() {
+            const welcomeDiv = document.getElementById('welcomeMessage');
+            const t = translations[currentLang];
+            
+            welcomeDiv.innerHTML = `
+                <p class="font-bold font-newsreader text-lg md:text-xl mb-2 md:mb-3" style="color: var(--club-med-primary);">${t.welcomeTitle}</p>
+                <p class="mb-3 md:mb-4 text-sm md:text-base" style="color: var(--club-med-primary);">${t.welcomeIntro}</p>
+                <p class="font-medium text-base md:text-lg" style="color: var(--club-med-brown);">${t.welcomeEnd}</p>
+            `;
+        }
+
+        function toggleWelcomeVideo() {
+            const content = document.getElementById('welcomeVideoContent');
+            const arrow = document.getElementById('welcomeVideoArrow');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.classList.add('fade-in');
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                content.classList.remove('fade-in');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleQuickAccess() {
+            const content = document.getElementById('quickAccessContent');
+            const arrow = document.getElementById('quickAccessArrow');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.classList.add('fade-in');
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                content.classList.remove('fade-in');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function selectPopulation(popCode) {
+            selectedPopulation = popCode;
+            const population = academyData.populations[popCode];
+            
+            // Update UI
+            document.getElementById('selectedPopulation').classList.remove('hidden');
+            document.getElementById('popIcon').textContent = popCode;
+            document.getElementById('popIcon').style.backgroundColor = population.color;
+            document.getElementById('popName').textContent = population.name;
+            
+            // Update links
+            document.getElementById('programLink').href = population.programLink;
+            document.getElementById('groupsLink').href = population.groupsLink;
+            
+            // Hide population buttons
+            document.querySelectorAll('.population-btn').forEach(btn => {
+                btn.style.opacity = '0.3';
+                btn.style.pointerEvents = 'none';
+            });
+        }
+        
+        function clearPopulationSelection() {
+            selectedPopulation = null;
+            document.getElementById('selectedPopulation').classList.add('hidden');
+            
+            // Show population buttons
+            document.querySelectorAll('.population-btn').forEach(btn => {
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+            });
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.className = 'flex items-start space-x-2 md:space-x-3 fade-in';
+            
+            typingDiv.innerHTML = `
+                <div class="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg" style="background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 100%);">
+                    <span class="text-white font-bold text-base md:text-lg">N</span>
+                </div>
+                <div class="bg-gray-100 rounded-2xl rounded-tl-sm p-3 md:p-4 chat-bubble shadow-md">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-600 text-sm">${translations[currentLang].typing}</span>
+                        <div class="typing-indicator">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function addMessage(content, isUser = false) {
+            removeTypingIndicator();
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex items-start space-x-2 md:space-x-3 fade-in ${isUser ? 'flex-row-reverse space-x-reverse' : ''}`;
+            
+            const avatarClass = isUser 
+                ? 'w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg'
+                : 'w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg';
+            
+            const avatarStyle = isUser
+                ? 'background: linear-gradient(135deg, var(--club-med-brown) 0%, var(--club-med-yellow) 100%);'
+                : 'background: linear-gradient(135deg, var(--club-med-primary) 0%, var(--club-med-brown) 100%);';
+            
+            const bubbleClass = isUser 
+                ? 'text-white rounded-2xl rounded-tr-sm p-3 md:p-4 chat-bubble shadow-lg'
+                : 'bg-gradient-to-r from-gray-100 to-gray-50 rounded-2xl rounded-tl-sm p-3 md:p-4 chat-bubble shadow-md';
+            
+            const bubbleStyle = isUser
+                ? 'background: linear-gradient(135deg, var(--club-med-brown) 0%, var(--club-med-yellow) 100%);'
+                : 'border: 1px solid var(--club-med-beige);';
+            
+            messageDiv.innerHTML = `
+                <div class="${avatarClass}" style="${avatarStyle}">
+                    <span class="text-white font-bold text-base md:text-lg">${isUser ? 'U' : 'N'}</span>
+                </div>
+                <div class="${bubbleClass}" style="${bubbleStyle}">
+                    <div class="${isUser ? 'text-white text-sm md:text-base' : 'text-sm md:text-base'}" style="${isUser ? '' : 'color: var(--club-med-primary);'}">${content}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function formatScheduleDay(dayKey) {
+            const day = academyData.schedule[dayKey];
+            if (!day) return '';
+            
+            const dayTitle = currentLang === 'fr' ? day.date : day.dateEn;
+            let html = `<div class="mb-4"><h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-brown);">📅 ${dayTitle}</h3>`;
+            
+            day.events.forEach(event => {
+                const activity = currentLang === 'fr' ? event.activity : event.activityEn;
+                html += `
+                    <div class="bg-white rounded-lg p-3 mb-2 shadow-sm" style="border-left: 4px solid var(--club-med-yellow);">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <p class="font-medium" style="color: var(--club-med-primary);">${activity}</p>
+                                <p class="text-sm" style="color: var(--club-med-brown);">📍 ${event.location}</p>
+                            </div>
+                            <span class="px-2 py-1 rounded text-sm font-medium text-white" style="background-color: var(--club-med-brown);">${event.time}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            return html;
+        }
+
+        function handleQuickAction(action) {
+            const responses = {
+                "forever-young": {
+                    fr: () => `
+                        <h2 class="font-bold text-xl font-newsreader mb-4" style="color: var(--club-med-primary);">⭐ Forever Young - Actualités du projet</h2>
+                        <div class="space-y-4">
+                            <div class="rounded-xl p-5" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.1) 0%, rgba(157, 67, 44, 0.1) 100%); border: 2px solid var(--club-med-primary);">
+                                <h3 class="font-bold font-newsreader mb-3 flex items-center" style="color: var(--club-med-primary);">
+                                    <span class="mr-3">🌟</span> Nouvelles Offres Bien-être
+                                </h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white rounded-lg p-4 shadow-sm">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <p class="font-medium text-sm" style="color: var(--club-med-primary);">🧘‍♀️ Spa Premium Experience</p>
+                                            <span class="text-xs px-2 py-1 rounded-full text-white" style="background-color: var(--club-med-yellow); color: var(--club-med-primary);">NOUVEAU</span>
+                                        </div>
+                                        <p class="text-xs" style="color: var(--club-med-brown);">Parcours bien-être personnalisés avec thérapeutes experts. Déploiement dans 15 villages dès janvier 2025.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                    en: () => `
+                        <h2 class="font-bold text-xl font-newsreader mb-4" style="color: var(--club-med-primary);">⭐ Forever Young - Project Updates</h2>
+                        <div class="space-y-4">
+                            <div class="rounded-xl p-5" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.1) 0%, rgba(157, 67, 44, 0.1) 100%); border: 2px solid var(--club-med-primary);">
+                                <h3 class="font-bold font-newsreader mb-3 flex items-center" style="color: var(--club-med-primary);">
+                                    <span class="mr-3">🌟</span> New Wellness Offerings
+                                </h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white rounded-lg p-4 shadow-sm">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <p class="font-medium text-sm" style="color: var(--club-med-primary);">🧘‍♀️ Premium Spa Experience</p>
+                                            <span class="text-xs px-2 py-1 rounded-full text-white" style="background-color: var(--club-med-yellow); color: var(--club-med-primary);">NEW</span>
+                                        </div>
+                                        <p class="text-xs" style="color: var(--club-med-brown);">Personalized wellness journeys with expert therapists. Rolling out to 15 villages from January 2025.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                planning: {
+                    fr: () => {
+                        let html = "<h2 class='font-bold text-xl font-newsreader mb-4' style='color: var(--club-med-primary);'>📅 Programme complet Academy Days 2025</h2>";
+                        Object.keys(academyData.schedule).forEach(dayKey => {
+                            html += formatScheduleDay(dayKey);
+                        });
+                        return html;
+                    },
+                    en: () => {
+                        let html = "<h2 class='font-bold text-xl font-newsreader mb-4' style='color: var(--club-med-primary);'>📅 Complete Academy Days 2025 Schedule</h2>";
+                        Object.keys(academyData.schedule).forEach(dayKey => {
+                            html += formatScheduleDay(dayKey);
+                        });
+                        return html;
+                    }
+                },
+                info: {
+                    fr: () => `
+                        <h2 class="font-bold text-xl font-newsreader mb-4" style="color: var(--club-med-primary);">ℹ️ Informations pratiques</h2>
+                        <div class="space-y-3">
+                            <div class="rounded-lg p-3" style="background-color: rgba(30, 40, 72, 0.1); border-left: 4px solid var(--club-med-primary);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">📶 Wi-Fi</p>
+                                <p style="color: var(--club-med-brown);">${academyData.practicalInfo.wifi}</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(253, 190, 0, 0.1); border-left: 4px solid var(--club-med-yellow);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">📱 QR Code</p>
+                                <p style="color: var(--club-med-brown);">${academyData.practicalInfo.qrCode}</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(157, 67, 44, 0.1); border-left: 4px solid var(--club-med-brown);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">🏨 Check-out</p>
+                                <p style="color: var(--club-med-brown);">${academyData.practicalInfo.checkout}</p>
+                            </div>
+                        </div>
+                    `,
+                    en: () => `
+                        <h2 class="font-bold text-xl font-newsreader mb-4" style="color: var(--club-med-primary);">ℹ️ Practical Information</h2>
+                        <div class="space-y-3">
+                            <div class="rounded-lg p-3" style="background-color: rgba(30, 40, 72, 0.1); border-left: 4px solid var(--club-med-primary);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">📶 Wi-Fi</p>
+                                <p style="color: var(--club-med-brown);">${academyData.practicalInfo.wifiEn}</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(253, 190, 0, 0.1); border-left: 4px solid var(--club-med-yellow);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">📱 QR Code</p>
+                                <p style="color: var(--club-med-brown);">${academyData.practicalInfo.qrCodeEn}</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(157, 67, 44, 0.1); border-left: 4px solid var(--club-med-brown);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">🏨 Check-out</p>
+                                <p style="color: var(--club-med-brown);">${academyData.practicalInfo.checkoutEn}</p>
+                            </div>
+                        </div>
+                    `
+                },
+                events: {
+                    fr: () => `
+                        <h2 class="font-bold text-xl font-newsreader mb-4" style="color: var(--club-med-primary);">🎉 Soirées & Événements</h2>
+                        <div class="space-y-4">
+                            <div class="rounded-lg p-4" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.1) 0%, rgba(157, 67, 44, 0.1) 100%); border: 1px solid var(--club-med-beige);">
+                                <h3 class="font-bold font-newsreader mb-2" style="color: var(--club-med-primary);">🏃‍♂️ Soirée 1 - Lundi 18/11</h3>
+                                <p class="mb-1" style="color: var(--club-med-brown);">${academyData.events.night1.name}</p>
+                                <p class="text-sm" style="color: var(--club-med-primary);">📍 ${academyData.events.night1.location}</p>
+                                <p class="text-sm" style="color: var(--club-med-primary);">👔 Dress code : ${academyData.events.night1.dress}</p>
+                            </div>
+                        </div>
+                    `,
+                    en: () => `
+                        <h2 class="font-bold text-xl font-newsreader mb-4" style="color: var(--club-med-primary);">🎉 Evenings & Events</h2>
+                        <div class="space-y-4">
+                            <div class="rounded-lg p-4" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.1) 0%, rgba(157, 67, 44, 0.1) 100%); border: 1px solid var(--club-med-beige);">
+                                <h3 class="font-bold font-newsreader mb-2" style="color: var(--club-med-primary);">🏃‍♂️ Evening 1 - Monday 18/11</h3>
+                                <p class="mb-1" style="color: var(--club-med-brown);">${academyData.events.night1.nameEn}</p>
+                                <p class="text-sm" style="color: var(--club-med-primary);">📍 ${academyData.events.night1.location}</p>
+                                <p class="text-sm" style="color: var(--club-med-primary);">👔 Dress code: Elegant</p>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            const actionNames = {
+                "forever-young": { fr: "Forever Young", en: "Forever Young" },
+                planning: { fr: "Programme complet", en: "Full schedule" },
+                info: { fr: "Infos pratiques", en: "Practical info" },
+                events: { fr: "Soirées & Events", en: "Evenings & Events" }
+            };
+            
+            addMessage(actionNames[action][currentLang], true);
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                addMessage(responses[action][currentLang]());
+            }, 1500);
+        }
+
+        function handleQuickQuestion(question) {
+            const responses = {
+                "aujourd'hui": {
+                    fr: () => {
+                        return `<h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">📅 Programme d'aujourd'hui</h3>${formatScheduleDay('day1')}`;
+                    },
+                    en: () => {
+                        return `<h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">📅 Today's Schedule</h3>${formatScheduleDay('day1')}`;
+                    }
+                },
+                "repas": {
+                    fr: () => `
+                        <h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">🍽️ Horaires des repas</h3>
+                        <div class="space-y-2">
+                            <div class="rounded-lg p-3" style="background-color: rgba(253, 190, 0, 0.2); border-left: 4px solid var(--club-med-yellow);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">🌅 Petit-déjeuner</p>
+                                <p style="color: var(--club-med-brown);">07:30 - 09:00 • Restaurant</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(157, 67, 44, 0.1); border-left: 4px solid var(--club-med-brown);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">☀️ Déjeuner</p>
+                                <p style="color: var(--club-med-brown);">12:45 - 14:00 • Restaurant</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(30, 40, 72, 0.1); border-left: 4px solid var(--club-med-primary);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">🌙 Dîner</p>
+                                <p style="color: var(--club-med-brown);">20:30 - 22:00 • Restaurant</p>
+                            </div>
+                        </div>
+                    `,
+                    en: () => `
+                        <h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">🍽️ Meal Times</h3>
+                        <div class="space-y-2">
+                            <div class="rounded-lg p-3" style="background-color: rgba(253, 190, 0, 0.2); border-left: 4px solid var(--club-med-yellow);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">🌅 Breakfast</p>
+                                <p style="color: var(--club-med-brown);">07:30 - 09:00 • Restaurant</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(157, 67, 44, 0.1); border-left: 4px solid var(--club-med-brown);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">☀️ Lunch</p>
+                                <p style="color: var(--club-med-brown);">12:45 - 14:00 • Restaurant</p>
+                            </div>
+                            <div class="rounded-lg p-3" style="background-color: rgba(30, 40, 72, 0.1); border-left: 4px solid var(--club-med-primary);">
+                                <p class="font-medium" style="color: var(--club-med-primary);">🌙 Dinner</p>
+                                <p style="color: var(--club-med-brown);">20:30 - 22:00 • Restaurant</p>
+                            </div>
+                        </div>
+                    `
+                },
+                "soirée": {
+                    fr: () => `
+                        <h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">🎉 Soirée de ce soir</h3>
+                        <div class="rounded-lg p-4" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.1) 0%, rgba(157, 67, 44, 0.1) 100%); border: 1px solid var(--club-med-beige);">
+                            <h4 class="font-bold font-newsreader mb-2" style="color: var(--club-med-primary);">🏃‍♂️ Club Med, les plus grandes écoles de sport</h4>
+                            <p class="mb-2" style="color: var(--club-med-brown);">17:30 - 20:30 • Sports Field</p>
+                            <p class="text-sm" style="color: var(--club-med-primary);">👔 Dress code : Élégant</p>
+                        </div>
+                    `,
+                    en: () => `
+                        <h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">🎉 Tonight's Event</h3>
+                        <div class="rounded-lg p-4" style="background: linear-gradient(135deg, rgba(30, 40, 72, 0.1) 0%, rgba(157, 67, 44, 0.1) 100%); border: 1px solid var(--club-med-beige);">
+                            <h4 class="font-bold font-newsreader mb-2" style="color: var(--club-med-primary);">🏃‍♂️ Club Med, the world's largest sports schools</h4>
+                            <p class="mb-2" style="color: var(--club-med-brown);">17:30 - 20:30 • Sports Field</p>
+                            <p class="text-sm" style="color: var(--club-med-primary);">👔 Dress code: Elegant</p>
+                        </div>
+                    `
+                },
+                "salles": {
+                    fr: () => `
+                        <h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">📍 Guide des salles</h3>
+                        <div class="space-y-2">
+                            ${Object.entries(academyData.rooms).map(([room, description]) => `
+                                <div class="bg-gray-50 rounded-lg p-3" style="border-left: 4px solid var(--club-med-beige);">
+                                    <p class="font-medium" style="color: var(--club-med-primary);">${room}</p>
+                                    <p class="text-sm" style="color: var(--club-med-brown);">${description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `,
+                    en: () => `
+                        <h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">📍 Room Guide</h3>
+                        <div class="space-y-2">
+                            ${Object.entries(academyData.rooms).map(([room, description]) => `
+                                <div class="bg-gray-50 rounded-lg p-3" style="border-left: 4px solid var(--club-med-beige);">
+                                    <p class="font-medium" style="color: var(--club-med-primary);">${room}</p>
+                                    <p class="text-sm" style="color: var(--club-med-brown);">${room === 'Magna 1' ? 'Main room for plenaries' : 
+                                        room.includes('Granada') || room.includes('Sevilla') || room.includes('Almeria') || room.includes('Malaga') || room.includes('Cadiz') || room.includes('Huelva') ? 'Workshop room' :
+                                        room === 'Bar rouge' ? 'Bar for special events' :
+                                        room === 'M&E Center' ? 'Center for breaks' :
+                                        room === 'Restaurant' ? 'Main restaurant' :
+                                        room === 'Sports Field' ? 'Sports field' :
+                                        room === 'Main Bar' ? 'Main bar' :
+                                        room === 'Nightclub' ? 'Nightclub' : description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `
+                }
+            };
+            
+            const questionText = {
+                "aujourd'hui": { fr: "Programme aujourd'hui", en: "Today's schedule" },
+                "repas": { fr: "Horaires repas", en: "Meal times" },
+                "soirée": { fr: "Soirée ce soir", en: "Tonight's event" },
+                "salles": { fr: "Où sont les salles ?", en: "Where are the rooms?" }
+            };
+            
+            addMessage(questionText[question][currentLang], true);
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                addMessage(responses[question][currentLang]());
+            }, 1200);
+        }
+
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            if (message) {
+                handleMessage(message);
+                messageInput.value = '';
+            }
+        }
+
+        function handleMessage(message) {
+            addMessage(message, true);
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                const lowerMessage = message.toLowerCase();
+                let response;
+                
+                if (lowerMessage.includes('planning') || lowerMessage.includes('programme') || lowerMessage.includes('schedule') || lowerMessage.includes('agenda')) {
+                    response = currentLang === 'fr' 
+                        ? `<h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">📅 Voici le programme complet :</h3>${formatScheduleDay('day1')}${formatScheduleDay('day2')}`
+                        : `<h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">📅 Here's the complete schedule:</h3>${formatScheduleDay('day1')}${formatScheduleDay('day2')}`;
+                } else if (lowerMessage.includes('repas') || lowerMessage.includes('meal') || lowerMessage.includes('restaurant')) {
+                    response = currentLang === 'fr'
+                        ? `<h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">🍽️ Horaires des repas :</h3>
+                           <div class="space-y-2">
+                               <div class="rounded-lg p-3" style="background-color: rgba(253, 190, 0, 0.2); border-left: 4px solid var(--club-med-yellow);">
+                                   <p class="font-medium" style="color: var(--club-med-primary);">🌅 Petit-déjeuner : 07:30 - 09:00</p>
+                               </div>
+                               <div class="rounded-lg p-3" style="background-color: rgba(157, 67, 44, 0.1); border-left: 4px solid var(--club-med-brown);">
+                                   <p class="font-medium" style="color: var(--club-med-primary);">☀️ Déjeuner : 12:45 - 14:00</p>
+                               </div>
+                               <div class="rounded-lg p-3" style="background-color: rgba(30, 40, 72, 0.1); border-left: 4px solid var(--club-med-primary);">
+                                   <p class="font-medium" style="color: var(--club-med-primary);">🌙 Dîner : 20:30 - 22:00</p>
+                               </div>
+                           </div>`
+                        : `<h3 class="font-bold text-lg font-newsreader mb-3" style="color: var(--club-med-primary);">🍽️ Meal times:</h3>
+                           <div class="space-y-2">
+                               <div class="rounded-lg p-3" style="background-color: rgba(253, 190, 0, 0.2); border-left: 4px solid var(--club-med-yellow);">
+                                   <p class="font-medium" style="color: var(--club-med-primary);">🌅 Breakfast: 07:30 - 09:00</p>
+                               </div>
+                               <div class="rounded-lg p-3" style="background-color: rgba(157, 67, 44, 0.1); border-left: 4px solid var(--club-med-brown);">
+                                   <p class="font-medium" style="color: var(--club-med-primary);">☀️ Lunch: 12:45 - 14:00</p>
+                               </div>
+                               <div class="rounded-lg p-3" style="background-color: rgba(30, 40, 72, 0.1); border-left: 4px solid var(--club-med-primary);">
+                                   <p class="font-medium" style="color: var(--club-med-primary);">🌙 Dinner: 20:30 - 22:00</p>
+                               </div>
+                           </div>`;
+                } else {
+                    response = currentLang === 'fr'
+                        ? `<p style="color: var(--club-med-primary);">Merci pour votre question ! Je peux vous aider avec le programme, les horaires de repas, les soirées, les salles et bien plus. Utilisez les boutons rapides ou posez-moi une question spécifique !</p>`
+                        : `<p style="color: var(--club-med-primary);">Thank you for your question! I can help you with the schedule, meal times, evenings, rooms and much more. Use the quick buttons or ask me a specific question!</p>`;
+                }
+                
+                addMessage(response);
+            }, 1500);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988cf174c7333d0b',t:'MTc1OTQ5OTc4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
